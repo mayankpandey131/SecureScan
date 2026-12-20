@@ -93,8 +93,8 @@ SecureScan/
 │
 ├── components/
 │   ├── scanner/
-│   │   └── ScannerForm.tsx
-│   └── logout-button.tsx
+│   └── ScannerForm.tsx
+│   
 │
 ├── lib/
 │   ├── scanner/
