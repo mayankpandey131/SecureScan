@@ -1,27 +1,26 @@
 # 🛡️ SecureScan
 
-### Web-Based Website Security Scanning & Risk Assessment Platform
+### Website Security Scanning & Risk Assessment Platform
 
-SecureScan is a web-based security scanning platform designed to analyze website security configurations, identify potential vulnerabilities, and evaluate security risks through multiple scanning modules.
+SecureScan is a web-based security assessment platform designed to analyze website security configurations, identify potential security weaknesses, and evaluate overall security risks.
 
-It provides a centralized dashboard to perform security checks and generate security reports, helping users understand the security posture of their websites.
+It integrates multiple security scanning modules into a centralized dashboard, allowing users to perform website security assessments and generate detailed security reports.
 
 ---
 
-## 🚀 Features
+## 🚀 Key Features
 
-- **Certificate Validation:** Checks SSL/TLS certificate validity, expiration dates, and hostname validation.
-- **DNS Validation:** Performs DNS-related security checks.
-- **Domain Validation:** Validates domain-related security configurations.
-- **HTTPS Connection Scanner:** Analyzes HTTPS connection security.
-- **TLS Scanner:** Evaluates TLS connection security.
-- **HTTP Security Headers:** Scans website HTTP security headers.
-- **Post-Quantum Cryptography (PQC) Scanner:** Includes checks related to post-quantum cryptography.
-- **Risk Assessment:** Evaluates security findings through a risk-scoring module.
-- **Secure Fetch:** Provides a dedicated secure-fetch module for handling remote requests.
-- **Security Report Generation:** Generates security reports in PDF format.
-- **Authentication:** Provides login and registration functionality.
-- **Dashboard:** Centralized interface for accessing scanning functionality.
+- **Centralized Dashboard:** Access website security scanning functionality through a unified interface.
+- **SSL/TLS Certificate Validation:** Checks certificate validity, expiration dates, hostname validation, and trust status.
+- **DNS Security Validation:** Performs DNS-related validation checks.
+- **Domain Validation:** Evaluates domain-related security information.
+- **HTTPS Connection Scanning:** Analyzes HTTPS connection security.
+- **HTTP Security Headers Scanning:** Checks website HTTP security header configurations.
+- **TLS Security Scanning:** Evaluates TLS-related security configurations.
+- **Post-Quantum Cryptography (PQC) Scanning:** Includes a dedicated module for post-quantum cryptography-related checks.
+- **Risk Scoring:** Evaluates security findings through a risk assessment module.
+- **Secure Fetch:** Provides functionality for handling remote website requests.
+- **PDF Security Reports:** Generates security assessment reports in PDF format.
 
 ---
 
@@ -29,34 +28,73 @@ It provides a centralized dashboard to perform security checks and generate secu
 
 | Technology | Purpose |
 |---|---|
-| Next.js | Frontend and application framework |
-| React.js | User interface |
-| TypeScript | Type-safe development |
-| Node.js | Runtime environment |
-| Better Auth | Authentication |
-| PDF Generation | Security report generation |
+| Next.js | Full-stack web application framework |
+| React.js | Building interactive user interfaces |
+| TypeScript | Type-safe application development |
+| Node.js | JavaScript runtime environment |
+| PDF Generation | Generating security assessment reports |
 
 ---
 
-## 🏗️ Project Structure
+## 🏗️ Project Architecture
+
+```text
+                  User
+                    |
+                    v
+              Next.js Frontend
+                    |
+                    v
+                Dashboard
+                    |
+                    v
+                 Scan API
+                    |
+                    v
+            Security Scanner
+                    |
+       +------------+------------+
+       |            |            |
+       v            v            v
+   Certificate     DNS         Domain
+   Validator     Validator    Validator
+       |
+       +----------------------------+
+       |             |              |
+       v             v              v
+    HTTPS/TLS    HTTP Headers      PQC
+     Scanner       Scanner       Scanner
+       |             |              |
+       +-------------+--------------+
+                     |
+                     v
+                Risk Scoring
+                     |
+                     v
+               Security Report
+                     |
+                     v
+                 PDF Output
+```
+
+---
+
+## 📂 Project Structure
 
 ```text
 SecureScan/
 │
 ├── app/
 │   ├── api/
-│   │   ├── auth/
 │   │   └── scan/
 │   ├── dashboard/
-│   ├── login/
-│   ├── register/
 │   ├── layout.tsx
 │   └── page.tsx
 │
 ├── components/
-│   ├── logout-button.tsx
-│   └── scanner/
-│       └── ScannerForm.tsx
+│   ├── scanner/
+│   │   └── ScannerForm.tsx
+│   └── logout-button.tsx
 │
 ├── lib/
 │   ├── scanner/
@@ -70,9 +108,8 @@ SecureScan/
 │   │   ├── secure-fetch.ts
 │   │   └── tls-scanner.ts
 │   │
-│   ├── pdf/
-│   │   └── generate-security-report.ts
-│
+│   └── pdf/
+│       └── generate-security-report.ts
 │
 ├── package.json
 └── README.md
@@ -80,41 +117,39 @@ SecureScan/
 
 ---
 
-## ⚙️ Getting Started
+## ⚙️ Installation & Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/mayankpandey131/SecureScan.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to Project Directory
 
 ```bash
 cd SecureScan
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
-Create a `.env` file in the root directory and configure the database connection and authentication secrets required by the project.
+Create a `.env` file in the root directory and configure the environment variables required by the application.
 
-Do not commit your `.env` file or expose any private credentials.
+Never expose sensitive credentials or upload your `.env` file to GitHub.
 
-
-
-### 6. Start the development server
+### 5. Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-### 7. Open the application
+### 6. Open the Application
 
 Visit:
 
@@ -126,35 +161,48 @@ http://localhost:3000
 
 ## 🔍 Security Scanning Modules
 
-SecureScan organizes its scanning functionality into dedicated modules:
-
-1. Certificate Validator
-2. DNS Validator
-3. Domain Validator
-4. HTTPS Connection Scanner
-5. HTTP Security Headers Scanner
-6. TLS Scanner
-7. Post-Quantum Cryptography Scanner
-8. Risk Scoring Module
-9. Secure Fetch Module
+| Module | Responsibility |
+|---|---|
+| Certificate Validator | Validates SSL/TLS certificates |
+| DNS Validator | Performs DNS security checks |
+| Domain Validator | Performs domain validation |
+| HTTPS Scanner | Checks HTTPS connection security |
+| HTTP Headers Scanner | Evaluates HTTP security headers |
+| TLS Scanner | Performs TLS-related security checks |
+| PQC Scanner | Performs post-quantum cryptography-related checks |
+| Risk Score | Evaluates security findings |
+| Secure Fetch | Handles remote website requests |
+| PDF Generator | Generates security assessment reports |
 
 ---
 
 ## 🧪 Testing
 
-The project includes test files for multiple scanner modules.
+The project includes dedicated test files for multiple scanner modules.
 
-Run the project's configured test command using the npm scripts defined in `package.json`.
+Test coverage includes:
+
+- Certificate Validator
+- DNS Validator
+- Domain Validator
+- HTTPS Connection
+- TLS Scanner
+- PQC Scanner
+- Risk Scoring
+- Secure Fetch
+
+Run the test command configured in `package.json`.
 
 ---
 
-## 🔐 Security Disclaimer
+## 🔐 Security & Responsible Usage
 
-SecureScan is intended for authorized security assessment and educational purposes.
+SecureScan is intended for educational purposes and authorized website security assessments.
 
-Only scan websites and domains that you own or have explicit permission to test.
-
-Do not use the platform to perform unauthorized security assessments.
+- Only scan websites that you own or have explicit permission to assess.
+- Do not perform unauthorized security testing.
+- Keep sensitive configuration and credentials private.
+- Follow responsible cybersecurity practices.
 
 ---
 
@@ -162,9 +210,12 @@ Do not use the platform to perform unauthorized security assessments.
 
 **Mayank Pandey**
 
-- GitHub: [@mayankpandey131](https://github.com/mayankpandey131)
-- Project Repository: [SecureScan](https://github.com/mayankpandey131/SecureScan)
+GitHub: [@mayankpandey131](https://github.com/mayankpandey131)
+
+Project Repository: [SecureScan](https://github.com/mayankpandey131/SecureScan)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find SecureScan interesting, consider giving this repository a star!
+
+**Built with TypeScript, Next.js and a focus on website security.**
