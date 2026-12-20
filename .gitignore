@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/generated/prisma
+test-cert.pfx
+test-cert.cer
+test-cert.pem
+test-key.pem
+test-public-key.pem
+convert-cert.cjs
+local-https-server.cjs
+
+# SecureScan TLS test certificates
+tls-test-certs/
+audit-report.json
+old-api-route-backup.txt

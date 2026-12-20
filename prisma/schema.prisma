@@ -1,0 +1,155 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Scan status
+enum ScanStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+// Security finding severity
+enum FindingSeverity {
+  INFO
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+// Security finding category
+enum FindingCategory {
+  TLS
+  HTTP_HEADERS
+  PQC
+  GENERAL_CONFIGURATION
+}
+
+// User account - Better Auth
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Better Auth relations
+  sessions      Session[]
+  accounts      Account[]
+
+  // SecureScan relation
+  websites      Website[]
+}
+
+// Better Auth session
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String   @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+// Better Auth account
+model Account {
+  id                    String    @id @default(uuid()) @db.Uuid
+  accountId             String
+  providerId            String
+  userId                String    @db.Uuid
+
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+// Better Auth verification
+model Verification {
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// Registered websites
+model Website {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  domain    String
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scans Scan[]
+
+  @@unique([userId, domain])
+  @@index([userId])
+}
+
+// Website scan records
+model Scan {
+  id          String     @id @default(uuid()) @db.Uuid
+  websiteId   String     @db.Uuid
+  status      ScanStatus @default(PENDING)
+  score       Int?
+  startedAt   DateTime   @default(now())
+  completedAt DateTime?
+  errorMessage String?   @db.Text
+
+  website  Website   @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+  findings Finding[]
+
+  @@index([websiteId, startedAt])
+}
+
+// Security findings
+model Finding {
+  id             String          @id @default(uuid()) @db.Uuid
+  scanId         String          @db.Uuid
+  category       FindingCategory
+  severity       FindingSeverity
+  title          String
+  description    String          @db.Text
+  recommendation String          @db.Text
+  evidence       String?         @db.Text
+  createdAt      DateTime        @default(now())
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@index([scanId])
+}
